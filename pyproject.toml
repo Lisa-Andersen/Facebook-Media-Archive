@@ -9,14 +9,14 @@ description = "Organize Facebook export media with context in PostgreSQL"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "Pillow>=10.0",
-    "psycopg[binary]>=3.1",
+    "Pillow>=10.0",             # For exif handling
+    "psycopg[binary]>=3.1",     # For connecting to PostgreSQL
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0",
-    "ruff>=0.6",
+    "pytest>=8.0",  # Testing
+    "ruff>=0.6",    # Code quality
 ]
 
 [project.scripts]
