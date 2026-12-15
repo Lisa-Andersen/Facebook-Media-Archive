@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Facebook Media Archive",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "facebook_media_archive.cli",
+      "args": ["${env:HOME}/Desktop/fb_json"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "console": "integratedTerminal"
+    }
+  ]
+}
