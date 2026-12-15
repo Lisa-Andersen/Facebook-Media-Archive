@@ -10,6 +10,9 @@ from .export_reader import (
     iter_media_records,
     load_json,
 )
+from .images import JsonImage
+from .media import JsonMedia
+from .videos import JsonVideo
 
 POSTS_DIR = Path("posts")
 PostsReaderError = ExportReaderError
@@ -29,6 +32,22 @@ def load_post_media(source: Path) -> dict[str, dict[str, Any]]:
             normalized_uri = uri.split("your_facebook_activity/", 1)[-1]
             records.setdefault(normalized_uri, media)
     return records
+
+
+def load_post_media_objects(
+    media_records: dict[str, dict[str, Any]],
+) -> list[JsonMedia]:
+    """Convert deduplicated post media records into typed objects."""
+    objects: list[JsonMedia] = []
+    for media in media_records.values():
+        uri = media["uri"].lower()
+        if uri.endswith((".jpg", ".jpeg", ".png", ".gif", ".webp")):
+            objects.append(JsonImage.from_dict(media))
+        elif uri.endswith((".mp4", ".mov", ".avi", ".m4v", ".3gp")):
+            objects.append(JsonVideo.from_dict(media))
+        else:
+            objects.append(JsonMedia.from_dict(media))
+    return objects
 
 
 def find_post_media(

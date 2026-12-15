@@ -7,6 +7,7 @@ from .json_readers.posts_reader import (
     find_posts_json_files,
     find_post_media,
     load_post_media,
+    load_post_media_objects,
 )
 
 
@@ -37,6 +38,7 @@ def main() -> int:
     try:
         json_files = find_posts_json_files(args.source)
         media = load_post_media(args.source)
+        media_objects = load_post_media_objects(media);
         unreferenced = find_post_media(args.source, media)
     except ExportReaderError as error:
         print(f"Error: {error}")

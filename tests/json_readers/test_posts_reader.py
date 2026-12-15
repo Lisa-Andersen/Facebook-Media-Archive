@@ -11,6 +11,7 @@ from facebook_media_archive.json_readers.posts_reader import (
     find_posts_json_files,
     find_post_media,
     load_post_media,
+    load_post_media_objects,
 )
 
 
@@ -68,6 +69,25 @@ def test_deduplicates_media_by_uri(tmp_path):
     )
 
     assert len(load_post_media(tmp_path)) == 1
+
+
+def test_loads_media_as_typed_objects(tmp_path):
+    make_export(
+        tmp_path,
+        {
+            "photos": [
+                {"uri": "your_facebook_activity/posts/media/photo.jpg"},
+                {"uri": "your_facebook_activity/posts/media/video.mp4"},
+            ]
+        },
+    )
+
+    objects = load_post_media_objects(load_post_media(tmp_path))
+
+    assert [type(item).__name__ for item in objects] == [
+        "JsonImage",
+        "JsonVideo",
+    ]
 
 
 def test_finds_physical_media_without_json_reference(tmp_path):
