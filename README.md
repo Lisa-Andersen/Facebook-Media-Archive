@@ -42,6 +42,17 @@ The CLI currently provides a template entry point:
 facebook-media-archive --help
 ```
 
+To scan all JSON files under the export's `posts/` directory:
+
+```bash
+facebook-media-archive /path/to/facebook-export-parent
+```
+
+The supplied path must contain `your_facebook_activity/`. The command scans
+every JSON file below `your_facebook_activity/posts/`, finds media records whose
+URIs point into `posts/media/`, and reports the counts. It does not copy or
+modify media yet.
+
 ## Planned import behavior
 
 The date priority is:
