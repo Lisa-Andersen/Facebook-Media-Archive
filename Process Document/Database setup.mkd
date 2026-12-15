@@ -1,0 +1,111 @@
+#DATABASE SETUP
+I’d use a hybrid PostgreSQL structure:
+
+
+Media_assets
+------------
+id
+original_path
+organized_path
+filename
+media_type
+file_extension
+file_size
+checksum
+captured_at
+media_created_at
+sort_at
+media_title
+media_description
+source_type              -- post, album, message
+processing_status
+processing_error
+created_at
+updated_at
+
+
+posts
+------
+id
+facebook_id
+posted_at
+caption
+source_path
+
+albums
+------
+id
+facebook_id
+name
+description
+source_path
+
+
+album_media
+----------
+album_id
+media_id
+display_order
+is_cover
+
+
+post_media
+----------
+post_id
+media_id
+display_order
+
+messages
+-------
+id
+conversation_id
+sender_id
+sent_at
+source_path
+
+message_media
+-------------
+message_id
+media_id
+media_role               -- photo, video, gif, audio, file, sticker
+display_order
+context_text             -- optional short accompanying text
+
+People  
+------
+id
+name
+facebook_id
+
+people_media
+------------
+person_id
+media_id
+relationship_type       -- tagged, pictured, sender, mentioned
+source_type             -- post, message, album
+source_id               -- optional source record
+
+###  Tracks each execution of the program.
+import_runs
+-------
+id
+source_folder
+started_at
+finished_at
+status
+files_seen
+files_imported
+files_failed
+
+
+### Optional detailed processing history.
+media_processing
+--------------
+id
+media_id
+import_run_id
+step                     -- copy, date_selection, exif, database
+status
+error_code
+error_message
+attempted_at

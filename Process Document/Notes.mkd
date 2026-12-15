@@ -1,0 +1,39 @@
+# Scope  
+  
+I want to be capable of retrieving my facebook image history.  
+
+I am allowed to all this data, but it is utterly unreadable. Data has been stripped from images, and other data.  
+I want to store my images with as much context as possible.
+
+• Copy Facebook export media into year/month folders.
+• Embed available EXIF into image files.
+• Store non-EXIF metadata and relationships in PostgreSQL:
+  • captions
+  • post and album references
+  • original paths
+  • organized paths
+  • timestamps and media type
+  • processing status/errors
+
+
+## Database structure
+From Copilot it suggests PostgreSQL with following.  
+I will try to add EXIF data to the media
+
+ - media ↔ posts                                                                                                                      ┃
+ - media ↔ albums                                                                                                                     ┃
+ - posts ↔ captions and timestamps                                                                                                    ┃
+ - media ↔ EXIF/video metadata               
+
+### Suggested DB structure by copilot
+- media                                                                                                                            ┃
+  - ID, file path, type, creation timestamp, hash                                                                                     ┃
+  - raw media metadata as JSONB                                                                                                     ┃
+ - posts                                                                                                                            ┃
+  - Facebook ID, timestamp, caption, raw post JSON                                                                                    ┃
+ - albums                                                                                                                           ┃
+  - name, description, source file                                                                                                    ┃
+ - media_posts                                                                                                                      ┃
+  - links media to posts, including caption/context                                                                                   ┃
+ - media_albums                                                                                                                     ┃
+  - links media to albums

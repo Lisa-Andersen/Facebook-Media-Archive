@@ -1,0 +1,11 @@
+
+I’d suggest Python for the backend.
+
+It has strong libraries for this workflow:
+
+• pathlib and shutil for file organization
+• Pillow or piexif for image EXIF
+• psycopg or SQLAlchemy for PostgreSQL
+• hashlib for checksums and duplicate detection
+• dataclasses or pydantic for structured metadata
+• pytest for testing

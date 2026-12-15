@@ -1,0 +1,54 @@
+# Facebook Media Memory Archive
+
+A Python backend for turning a Facebook export into a human-searchable media
+archive.
+
+The application will:
+
+- read media from Facebook `posts/` and relevant Messenger records;
+- copy media into `YYYY/MM/` folders while preserving the original export;
+- write available EXIF metadata into image files;
+- store searchable context and relationships in PostgreSQL;
+- record processing status and errors so imports can be resumed.
+
+This is intentionally a lossy archive. It does not import complete
+conversations or preserve every Facebook field.
+
+## Project layout
+
+```text
+src/facebook_media_archive/   Application code
+migrations/                   PostgreSQL schema migrations
+tests/                       Focused automated tests
+```
+
+## Development setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+```
+
+Set the database connection string when database work is added:
+
+```bash
+export DATABASE_URL=postgresql://user:password@localhost/facebook_media_archive
+```
+
+The CLI currently provides a template entry point:
+
+```bash
+facebook-media-archive --help
+```
+
+## Planned import behavior
+
+The date priority is:
+
+1. photo taken timestamp;
+2. media creation timestamp;
+3. post timestamp;
+4. message timestamp.
+
+Sticker assets under `messages/stickers_used/` are excluded by default.

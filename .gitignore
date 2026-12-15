@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.env
+dist/
+build/
+*.egg-info/
+
+# Local database and generated output
+organized_media/
+*.sqlite
