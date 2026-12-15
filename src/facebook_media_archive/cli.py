@@ -2,8 +2,8 @@
 
 import argparse
 
-from .posts_reader import (
-    PostsReaderError,
+from .json_readers.export_reader import ExportReaderError
+from .json_readers.posts_reader import (
     find_posts_json_files,
     find_post_media,
     load_post_media,
@@ -38,7 +38,7 @@ def main() -> int:
         json_files = find_posts_json_files(args.source)
         media = load_post_media(args.source)
         unreferenced = find_post_media(args.source, media)
-    except PostsReaderError as error:
+    except ExportReaderError as error:
         print(f"Error: {error}")
         return 1
 

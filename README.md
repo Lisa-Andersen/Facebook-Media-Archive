@@ -18,8 +18,11 @@ conversations or preserve every Facebook field.
 
 ```text
 src/facebook_media_archive/   Application code
+  json_readers/              JSON export and source-specific readers
+    export_reader.py          Generic export and JSON reading
+    posts_reader.py           Post-specific media discovery
 migrations/                   PostgreSQL schema migrations
-tests/                       Focused automated tests
+tests/                       Focused automated tests mirroring source layout
 ```
 
 ## Development setup

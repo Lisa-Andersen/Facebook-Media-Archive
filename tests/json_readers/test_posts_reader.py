@@ -3,9 +3,11 @@ from pathlib import Path
 
 import pytest
 
-from facebook_media_archive.posts_reader import (
-    PostsReaderError,
+from facebook_media_archive.json_readers.export_reader import (
+    ExportReaderError,
     find_activity_root,
+)
+from facebook_media_archive.json_readers.posts_reader import (
     find_posts_json_files,
     find_post_media,
     load_post_media,
@@ -88,5 +90,5 @@ def test_finds_physical_media_without_json_reference(tmp_path):
 
 def test_rejects_missing_export(tmp_path):
     """An input without the expected Facebook folder is rejected clearly."""
-    with pytest.raises(PostsReaderError, match="Could not find"):
+    with pytest.raises(ExportReaderError, match="Could not find"):
         find_activity_root(tmp_path)

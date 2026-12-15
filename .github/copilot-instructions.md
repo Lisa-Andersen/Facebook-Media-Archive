@@ -2,6 +2,11 @@
 
 Build a Python backend for a lossy, human-oriented Facebook media archive.
 
+Keep JSON reading separate from other application logic under `json_readers/`:
+`export_reader.py` contains generic export discovery and JSON loading;
+`posts_reader.py` interprets `posts/`; a future `messages_reader.py` should
+interpret `messages/` without changing the generic reader.
+
 ## Core behavior
 
 - Read Facebook exports containing `posts/` and `messages/`.
