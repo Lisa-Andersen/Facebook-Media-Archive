@@ -2,5 +2,15 @@
 
 from .exif import ExifData
 from .media import JsonImage, JsonMedia, JsonVideo
+from .media_containers import Album, MediaContainer, MediaSet, Post
 
-__all__ = ["ExifData", "JsonImage", "JsonMedia", "JsonVideo"]
+__all__ = [
+    "Album",
+    "ExifData",
+    "JsonImage",
+    "JsonMedia",
+    "JsonVideo",
+    "MediaContainer",
+    "MediaSet",
+    "Post",
+]
