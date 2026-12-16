@@ -3,6 +3,7 @@
 from pathlib import Path
 from typing import Any
 
+from ..entities.media import JsonImage, JsonMedia, JsonVideo
 from .export_reader import (
     ExportReaderError,
     find_activity_root,
@@ -10,12 +11,13 @@ from .export_reader import (
     iter_media_records,
     load_json,
 )
-from .images import JsonImage
-from .media import JsonMedia
-from .videos import JsonVideo
 
 POSTS_DIR = Path("posts")
 PostsReaderError = ExportReaderError
+
+
+class UnsupportedMediaTypeError(PostsReaderError):
+    """Raised when a referenced media file type is not supported."""
 
 
 def find_posts_json_files(source: Path) -> list[Path]:
@@ -46,7 +48,9 @@ def load_post_media_objects(
         elif uri.endswith((".mp4", ".mov", ".avi", ".m4v", ".3gp")):
             objects.append(JsonVideo.from_dict(media))
         else:
-            objects.append(JsonMedia.from_dict(media))
+            raise UnsupportedMediaTypeError(
+                f"Unsupported media type for URI: {media['uri']}"
+            )
     return objects
 
 

@@ -1,7 +1,5 @@
-from facebook_media_archive.json_readers.exif import ExifData
-from facebook_media_archive.json_readers.images import JsonImage
-from facebook_media_archive.json_readers.media import JsonMedia
-from facebook_media_archive.json_readers.videos import JsonVideo
+from facebook_media_archive.entities.exif import ExifData
+from facebook_media_archive.entities.media import JsonImage, JsonMedia, JsonVideo
 
 
 def test_json_image_contains_photo_exif():
@@ -54,7 +52,7 @@ def test_json_video_contains_video_fields():
 
 
 def test_json_media_allows_missing_optional_fields():
-    media = JsonMedia.from_dict({"uri": "photo.jpg"})
+    media = JsonImage.from_dict({"uri": "photo.jpg"})
 
     assert media.creation_timestamp is None
 

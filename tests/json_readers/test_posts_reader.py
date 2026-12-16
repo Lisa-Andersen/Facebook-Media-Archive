@@ -8,8 +8,9 @@ from facebook_media_archive.json_readers.export_reader import (
     find_activity_root,
 )
 from facebook_media_archive.json_readers.posts_reader import (
-    find_posts_json_files,
+    UnsupportedMediaTypeError,
     find_post_media,
+    find_posts_json_files,
     load_post_media,
     load_post_media_objects,
 )
@@ -88,6 +89,16 @@ def test_loads_media_as_typed_objects(tmp_path):
         "JsonImage",
         "JsonVideo",
     ]
+
+
+def test_rejects_unsupported_media_type(tmp_path):
+    make_export(
+        tmp_path,
+        {"photos": [{"uri": "your_facebook_activity/posts/media/file.pdf"}]},
+    )
+
+    with pytest.raises(UnsupportedMediaTypeError, match="Unsupported media type"):
+        load_post_media_objects(load_post_media(tmp_path))
 
 
 def test_finds_physical_media_without_json_reference(tmp_path):
