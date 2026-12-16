@@ -6,6 +6,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from .exif import ExifData
+from .helper_methods import validate_timestamp, validate_empty_string
 
 
 @dataclass(frozen=True)
@@ -40,11 +41,17 @@ class JsonMedia(ABC):
         upload_data = exif_data[0] if exif_data else {}
         return {
             "uri": value["uri"],
-            "creation_timestamp": value.get("creation_timestamp"),
-            "title": value.get("title"),
-            "description": value.get("description"),
+            "creation_timestamp": validate_timestamp(
+                value.get("creation_timestamp"),
+                field_name="creation",
+            ),
+            "title": validate_empty_string(value.get("title")),
+            "description": validate_empty_string(value.get("description")),
             "upload_ip": upload_data.get("upload_ip"),
-            "upload_timestamp": upload_data.get("upload_timestamp"),
+            "upload_timestamp": validate_timestamp(
+                upload_data.get("upload_timestamp"),
+                field_name="upload",
+            ),
             "exif": ExifData.from_dict(upload_data) if upload_data else None,
         }
 

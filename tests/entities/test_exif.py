@@ -47,3 +47,30 @@ def test_enrich_exif_fills_missing_description_fields():
 
     assert enriched.exif.title == "A title"
     assert enriched.exif.image_description == "A description"
+
+
+def test_invalid_exif_timestamps_are_none_and_log_warnings(caplog):
+    with caplog.at_level("WARNING"):
+        exif = ExifData.from_dict(
+            {
+                "taken_timestamp": "invalid",
+                "modified_timestamp": 10**100,
+            }
+        )
+
+    assert exif.taken_timestamp is None
+    assert exif.modified_timestamp is None
+    assert "Invalid taken timestamp" in caplog.text
+    assert "Invalid modified timestamp" in caplog.text
+
+
+def test_empty_string_title_and_description_are_none():
+    exif = ExifData.from_dict(
+        {
+            "title": "",
+            "image_description": "",
+        }
+    )
+
+    assert exif.title is None
+    assert exif.image_description is None

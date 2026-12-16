@@ -55,3 +55,35 @@ def test_json_media_allows_missing_optional_fields():
     media = JsonImage.from_dict({"uri": "photo.jpg"})
 
     assert media.creation_timestamp is None
+
+
+def test_invalid_media_timestamps_are_none_and_log_warnings(caplog):
+    with caplog.at_level("WARNING"):
+        media = JsonImage.from_dict(
+            {
+                "uri": "photo.jpg",
+                "creation_timestamp": "invalid",
+                "media_metadata": {
+                    "photo_metadata": {
+                        "exif_data": [{"upload_timestamp": 10**100}]
+                    }
+                },
+            }
+        )
+
+    assert media.creation_timestamp is None
+    assert media.upload_timestamp is None
+    assert "Invalid creation timestamp" in caplog.text
+    assert "Invalid upload timestamp" in caplog.text
+
+def test_empty_string_title_and_description_are_none():
+    media = JsonImage.from_dict(
+        {
+            "uri": "photo.jpg",
+            "title": "",
+            "description": "",
+        }
+    )
+
+    assert media.title is None
+    assert media.description is None

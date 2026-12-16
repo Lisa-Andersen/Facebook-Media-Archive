@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, fields
 from datetime import UTC, datetime
 from typing import Any
+from .helper_methods import validate_timestamp, validate_empty_string
 
 
 @dataclass(frozen=True)
@@ -28,10 +29,16 @@ class ExifData:
     def from_dict(cls, value: Mapping[str, Any]) -> "ExifData":
         """Create EXIF data from one Facebook ``exif_data`` object."""
         return cls(
-            taken_timestamp=value.get("taken_timestamp"),
+            taken_timestamp=validate_timestamp(
+                value.get("taken_timestamp"),
+                field_name="taken",
+            ),
             datetime_original=value.get("datetime_original"),
             datetime=value.get("datetime"),
-            modified_timestamp=value.get("modified_timestamp"),
+            modified_timestamp=validate_timestamp(
+                value.get("modified_timestamp"),
+                field_name="modified",
+            ),
             camera_make=value.get("camera_make"),
             camera_model=value.get("camera_model"),
             iso=value.get("iso"),
@@ -39,8 +46,8 @@ class ExifData:
             exposure=value.get("exposure"),
             f_stop=value.get("f_stop"),
             orientation=value.get("orientation"),
-            image_description=value.get("image_description"),
-            title=value.get("title"),
+            image_description=validate_empty_string(value.get("image_description")),
+            title=validate_empty_string(value.get("title")),
         )
 
     def _merge_missing(self, new_data: "ExifData") -> "ExifData":
@@ -48,7 +55,7 @@ class ExifData:
         values = {
             item.name: (
                 getattr(self, item.name)
-                if getattr(self, item.name) is not None
+                if getattr(self, item.name) not in (None, "")
                 else getattr(new_data, item.name)
             )
             for item in fields(self)
