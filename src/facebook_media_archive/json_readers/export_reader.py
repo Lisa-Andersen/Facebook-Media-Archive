@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 
 ACTIVITY_DIR = Path("your_facebook_activity")
@@ -38,19 +38,3 @@ def load_json(path: Path) -> Any:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
         raise ExportReaderError(f"Could not read {path}: {error}") from error
-
-
-def iter_media_records(
-    value: Any,
-    uri_prefix: str,
-) -> Iterator[dict[str, Any]]:
-    """Yield media dictionaries whose URI starts with ``uri_prefix``."""
-    if isinstance(value, dict):
-        uri = value.get("uri")
-        if isinstance(uri, str) and uri_prefix in uri:
-            yield value
-        for child in value.values():
-            yield from iter_media_records(child, uri_prefix)
-    elif isinstance(value, list):
-        for child in value:
-            yield from iter_media_records(child, uri_prefix)

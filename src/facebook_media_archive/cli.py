@@ -3,12 +3,7 @@
 import argparse
 
 from .json_readers.export_reader import ExportReaderError
-from .json_readers.posts_reader import (
-    find_posts_json_files,
-    find_post_media,
-    load_post_media,
-    load_post_media_objects,
-)
+from .json_readers.post_activity import read
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -36,19 +31,21 @@ def main() -> int:
         return 0
 
     try:
-        json_files = find_posts_json_files(args.source)
-        media = load_post_media(args.source)
-        media_objects = load_post_media_objects(media);
-        unreferenced = find_post_media(args.source, media)
+        containers = read(args.source)
     except ExportReaderError as error:
         print(f"Error: {error}")
         return 1
 
-    print(f"JSON files: {len(json_files)}")
-    print(f"Media records: {len(media)}")
-    print(f"Unreferenced files: {len(unreferenced)}")
-    for path in unreferenced:
-        print(f"  {path}")
+    print(f"Media containers: {len(containers)}")
+    print(f"Media records: {sum(len(container.media) for container in containers)}")
+    unique_uris = {
+        media.uri
+        for container in containers
+        for media in container.media
+    }
+
+    print(f"Unique media URIs: {len(unique_uris)}")
+    print(f"Media records: {sum(len(container.media) for container in containers)}")
     return 0
 
 
