@@ -1,6 +1,6 @@
 """Typed image records found in Facebook JSON."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Mapping
 
 from .media import ExifData, JsonMedia
@@ -10,7 +10,7 @@ from .media import ExifData, JsonMedia
 class JsonImage(JsonMedia):
     """Image media with photo EXIF data."""
 
-    exif: tuple[ExifData, ...] = field(default_factory=tuple)
+    exif: ExifData | None = None
 
     @classmethod
     def from_dict(cls, value: Mapping[str, Any]) -> "JsonImage":
@@ -23,5 +23,7 @@ class JsonImage(JsonMedia):
             creation_timestamp=common.creation_timestamp,
             title=common.title,
             description=common.description,
-            exif=tuple(ExifData.from_dict(item) for item in exif_data),
+            upload_ip=common.upload_ip,
+            upload_timestamp=common.upload_timestamp,
+            exif=ExifData.from_dict(exif_data[0]) if exif_data else None,
         )

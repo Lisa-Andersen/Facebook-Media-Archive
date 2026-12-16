@@ -10,7 +10,7 @@ from .media import ExifData, JsonMedia
 class JsonVideo(JsonMedia):
     """Video media with video metadata."""
 
-    exif: tuple[ExifData, ...] = field(default_factory=tuple)
+    exif: ExifData | None = None
     dubbing_info: tuple[Any, ...] = field(default_factory=tuple)
     media_variants: tuple[Any, ...] = field(default_factory=tuple)
 
@@ -25,7 +25,9 @@ class JsonVideo(JsonMedia):
             creation_timestamp=common.creation_timestamp,
             title=common.title,
             description=common.description,
-            exif=tuple(ExifData.from_dict(item) for item in exif_data),
+            upload_ip=common.upload_ip,
+            upload_timestamp=common.upload_timestamp,
+            exif=ExifData.from_dict(exif_data[0]) if exif_data else None,
             dubbing_info=tuple(value.get("dubbing_info") or ()),
             media_variants=tuple(value.get("media_variants") or ()),
         )
