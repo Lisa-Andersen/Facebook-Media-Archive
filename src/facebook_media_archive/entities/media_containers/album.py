@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 
 from ..media import JsonMedia
-from .media_container import MediaContainer
+from ..media_container import MediaContainer
 
 
 @dataclass(frozen=True)

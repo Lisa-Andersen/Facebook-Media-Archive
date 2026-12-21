@@ -2,7 +2,7 @@
 
 from abc import ABC
 
-from ..media import JsonMedia
+from .media import JsonMedia
 
 
 class MediaContainer(ABC):

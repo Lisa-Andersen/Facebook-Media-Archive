@@ -3,7 +3,8 @@
 import argparse
 
 from .json_readers.export_reader import ExportReaderError
-from .json_readers.post_activity import read
+from .json_readers.messages.messages_reader import read as read_messages
+from .json_readers.post_activity import read as read_posts
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -31,7 +32,8 @@ def main() -> int:
         return 0
 
     try:
-        containers = read(args.source)
+        containers = read_posts(args.source)
+        messages =read_messages(args.source)
     except ExportReaderError as error:
         print(f"Error: {error}")
         return 1
@@ -44,8 +46,13 @@ def main() -> int:
         for media in container.media
     }
 
+    print(f"Messenger conversations: {len(messages)}")
+    print(
+        "Messenger media records: "
+        f"{sum(len(message.media) for conversation in messages for message in conversation.messages)}"
+    )
+
     print(f"Unique media URIs: {len(unique_uris)}")
-    print(f"Media records: {sum(len(container.media) for container in containers)}")
     return 0
 
 
