@@ -1,0 +1,18 @@
+with AI i found that the messages folder contains:
+
+
+Excluding messages/stickers_used/, there are 1,715 media files:
+
+• 1,590 images/GIFs
+• 123 video-related files (.mp4 and .m3u8)
+• 2 audio files (.aac)
+
+
+
+For this export, reading all JSON is cheap: only 382 JSON files were found, and processing them one at a time avoids meaningful token or memory cost.
+
+For the application, I’d use a hybrid approach:
+
+1. Scan the filesystem to identify conversation folders containing media.
+2. Read JSON only in those folders for the first media import pass.
+3. Optionally scan all JSON later to detect broken media references or conversations whose media files are missing.

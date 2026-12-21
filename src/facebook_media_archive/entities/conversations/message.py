@@ -13,5 +13,4 @@ class Message(MediaContainer):
 
     sender: Person | None = None
     timestamp_ms: int | None = None
-    content: str | None = None
     media: tuple[JsonMedia, ...] = field(default_factory=tuple)

@@ -12,6 +12,4 @@ class Conversation:
 
     participants: tuple[Person, ...] = field(default_factory=tuple)
     title: str | None = None
-    thread_path: str | None = None
-    is_still_participant: bool | None = None
     messages: tuple[Message, ...] = field(default_factory=tuple)
