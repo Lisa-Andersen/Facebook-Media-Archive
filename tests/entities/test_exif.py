@@ -74,3 +74,29 @@ def test_empty_string_title_and_description_are_none():
 
     assert exif.title is None
     assert exif.image_description is None
+
+
+def test_exif_preserves_location_dimensions_attribution_and_thumbnail():
+    thumbnail = b"thumbnail"
+
+    exif = ExifData.from_dict(
+        {
+            "gps_latitude": 55.6761,
+            "gps_longitude": 12.5683,
+            "gps_altitude": 12.5,
+            "image_width": 1920,
+            "image_height": 1080,
+            "artist": "Example Photographer",
+            "copyright": "Example Copyright",
+            "thumbnail_data": thumbnail,
+        }
+    )
+
+    assert exif.gps_latitude == 55.6761
+    assert exif.gps_longitude == 12.5683
+    assert exif.gps_altitude == 12.5
+    assert exif.image_width == 1920
+    assert exif.image_height == 1080
+    assert exif.artist == "Example Photographer"
+    assert exif.copyright == "Example Copyright"
+    assert exif.thumbnail_data == thumbnail

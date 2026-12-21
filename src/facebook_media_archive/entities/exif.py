@@ -4,7 +4,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass, fields
 from datetime import UTC, datetime
 from typing import Any
-from .helper_methods import validate_timestamp, validate_empty_string
+
+from .helper_methods import validate_empty_string, validate_timestamp
 
 
 @dataclass(frozen=True)
@@ -24,6 +25,14 @@ class ExifData:
     orientation: int | None = None
     image_description: str | None = None
     title: str | None = None
+    gps_latitude: float | None = None
+    gps_longitude: float | None = None
+    gps_altitude: float | None = None
+    image_width: int | None = None
+    image_height: int | None = None
+    artist: str | None = None
+    copyright: str | None = None
+    thumbnail_data: bytes | None = None
 
     @classmethod
     def from_dict(cls, value: Mapping[str, Any]) -> "ExifData":
@@ -48,6 +57,14 @@ class ExifData:
             orientation=value.get("orientation"),
             image_description=validate_empty_string(value.get("image_description")),
             title=validate_empty_string(value.get("title")),
+            gps_latitude=value.get("gps_latitude"),
+            gps_longitude=value.get("gps_longitude"),
+            gps_altitude=value.get("gps_altitude"),
+            image_width=value.get("image_width"),
+            image_height=value.get("image_height"),
+            artist=validate_empty_string(value.get("artist")),
+            copyright=validate_empty_string(value.get("copyright")),
+            thumbnail_data=value.get("thumbnail_data"),
         )
 
     def _merge_missing(self, new_data: "ExifData") -> "ExifData":
